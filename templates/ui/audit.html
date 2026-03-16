@@ -1,0 +1,12 @@
+{% extends "ui/base.html" %}
+{% block title %}Audit Logs | Agency Banking{% endblock %}
+{% block header %}Audit Logs{% endblock %}
+{% block content %}
+  <div class="card">
+    <div class="card-title">Audit Trail</div>
+    <div class="card-body">
+      <button class="button" onclick="AgencyUI.loadAuditLogs()">Load Audit Logs</button>
+      <div id="audit-logs-table" class="table"></div>
+    </div>
+  </div>
+{% endblock %}

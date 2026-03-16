@@ -1,0 +1,52 @@
+{% extends "ui/base.html" %}
+{% block title %}OTP | Agency Banking{% endblock %}
+{% block header %}OTP Service{% endblock %}
+{% block content %}
+  <div class="card">
+    <div class="card-title">Request OTP</div>
+    <div class="card-body">
+      <form id="otp-request-form" class="form-grid">
+        <label>
+          Phone Number
+          <input type="text" name="phone_number" required />
+        </label>
+        <label>
+          Purpose
+          <select name="purpose">
+            <option value="DEPOSIT">Deposit</option>
+            <option value="WITHDRAWAL">Withdrawal</option>
+            <option value="TRANSFER">Transfer</option>
+          </select>
+        </label>
+        <div class="full actions">
+          <button type="submit" class="button">Request OTP</button>
+        </div>
+        <div id="otp-request-result" class="form-result full"></div>
+      </form>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Verify OTP</div>
+    <div class="card-body">
+      <form id="otp-verify-form" class="form-grid">
+        <label>
+          Reference
+          <input type="text" name="reference" required />
+        </label>
+        <label>
+          Code
+          <input type="text" name="code" required />
+        </label>
+        <div class="full actions">
+          <button type="submit" class="button">Verify OTP</button>
+        </div>
+        <div id="otp-verify-result" class="form-result full"></div>
+      </form>
+    </div>
+  </div>
+{% endblock %}
+{% block scripts %}
+  <script>
+    AgencyUI.bindOtpForms();
+  </script>
+{% endblock %}

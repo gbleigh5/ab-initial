@@ -1,0 +1,19 @@
+{% extends "ui/base.html" %}
+{% block title %}Agents | Agency Banking{% endblock %}
+{% block header %}Agents{% endblock %}
+{% block content %}
+  <div class="card">
+    <div class="card-title">Agent List</div>
+    <div class="card-body">
+      <button class="button" onclick="AgencyUI.loadAgents()">Load Agents</button>
+      <div id="agents-table" class="table"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Operational Accounts</div>
+    <div class="card-body">
+      <button class="button" onclick="AgencyUI.loadOperationalAccounts()">Load Accounts</button>
+      <div id="operational-accounts-table" class="table"></div>
+    </div>
+  </div>
+{% endblock %}

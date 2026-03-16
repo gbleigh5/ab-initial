@@ -1,0 +1,42 @@
+{% extends "ui/base.html" %}
+{% block title %}Security & Access | Agency Banking{% endblock %}
+{% block header %}Security & Access{% endblock %}
+{% block content %}
+  <div class="card">
+    <div class="card-title">Access Controls</div>
+    <div class="card-body">
+      <p>Set transaction limits and role policies.</p>
+      <form id="security-settings-form" class="form-grid">
+        <label>
+          Daily Transaction Limit (Agent)
+          <input type="number" name="daily_limit" step="0.01" placeholder="e.g., 50000" />
+        </label>
+        <label>
+          Minimum Agent Float
+          <input type="number" name="minimum_float" step="0.01" placeholder="e.g., 2000" />
+        </label>
+        <label>
+          OTP Expiry (minutes)
+          <input type="number" name="otp_expiry" placeholder="5" />
+        </label>
+        <label>
+          OTP Max Attempts
+          <input type="number" name="otp_attempts" placeholder="5" />
+        </label>
+        <div class="full actions">
+          <button type="button" class="button secondary" onclick="AgencyUI.showComingSoon('security-settings-result')">
+            Save Settings
+          </button>
+        </div>
+        <div id="security-settings-result" class="form-result full"></div>
+      </form>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Role Policies</div>
+    <div class="card-body">
+      <p>Define which roles can access sensitive modules.</p>
+      <span class="badge muted">Coming soon</span>
+    </div>
+  </div>
+{% endblock %}

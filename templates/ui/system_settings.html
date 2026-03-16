@@ -1,0 +1,45 @@
+{% extends "ui/base.html" %}
+{% block title %}System Settings | Agency Banking{% endblock %}
+{% block header %}System Settings{% endblock %}
+{% block content %}
+  <div class="card">
+    <div class="card-title">Operational Settings</div>
+    <div class="card-body">
+      <p>Configure system defaults and branding.</p>
+      <form id="system-settings-form" class="form-grid">
+        <label>
+          Default Currency
+          <input type="text" name="currency" value="KES" />
+        </label>
+        <label>
+          Timezone
+          <input type="text" name="timezone" value="UTC" />
+        </label>
+        <label>
+          Receipt Footer Message
+          <input type="text" name="receipt_footer" placeholder="Thank you for banking with us." />
+        </label>
+        <label>
+          PWA Offline Mode
+          <select name="offline_mode">
+            <option value="enabled">Enabled</option>
+            <option value="disabled">Disabled</option>
+          </select>
+        </label>
+        <div class="full actions">
+          <button type="button" class="button secondary" onclick="AgencyUI.showComingSoon('system-settings-result')">
+            Save Settings
+          </button>
+        </div>
+        <div id="system-settings-result" class="form-result full"></div>
+      </form>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Branding</div>
+    <div class="card-body">
+      <p>Upload logos and configure brand colors.</p>
+      <span class="badge muted">Coming soon</span>
+    </div>
+  </div>
+{% endblock %}

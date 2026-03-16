@@ -1,0 +1,81 @@
+{% extends "ui/base.html" %}
+{% block title %}Account Opening | Agency Banking{% endblock %}
+{% block header %}Account Opening{% endblock %}
+{% block content %}
+  <div class="card">
+    <div class="card-title">New Account Opening</div>
+    <div class="card-body">
+      <form id="account-opening-form" class="form-grid">
+        <label>
+          Full Name
+          <input type="text" name="full_name" required />
+        </label>
+        <label>
+          Phone Number
+          <input type="text" name="phone_number" required />
+        </label>
+        <label>
+          ID Type
+          <input type="text" name="id_type" required />
+        </label>
+        <label>
+          ID Number
+          <input type="text" name="id_number" required />
+        </label>
+        <label>
+          Date of Birth
+          <input type="date" name="date_of_birth" />
+        </label>
+        <label>
+          Gender
+          <input type="text" name="gender" />
+        </label>
+        <label class="full">
+          Address
+          <textarea name="address"></textarea>
+        </label>
+        <label>
+          Photo
+          <input type="file" name="photo" accept="image/*" capture="environment" />
+        </label>
+        <label class="full">
+          Signature (draw)
+          <canvas id="signature-pad" class="signature-pad"></canvas>
+          <div class="signature-actions">
+            <button type="button" class="button secondary" onclick="AgencyUI.clearSignature()">Clear</button>
+          </div>
+        </label>
+        <label>
+          Signature (upload)
+          <input type="file" name="signature" accept="image/*" />
+        </label>
+        <label>
+          ID Front
+          <input type="file" name="id_front" accept="image/*" capture="environment" />
+        </label>
+        <label>
+          ID Back
+          <input type="file" name="id_back" accept="image/*" capture="environment" />
+        </label>
+        <div class="full actions">
+          <button type="submit" class="button">Submit</button>
+          <button type="button" class="button secondary" onclick="AgencyUI.saveOfflineAccountOpening()">Save Offline</button>
+        </div>
+        <div id="account-opening-result" class="form-result full"></div>
+      </form>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Account Opening Requests</div>
+    <div class="card-body">
+      <button class="button" onclick="AgencyUI.loadAccountRequests()">Load Requests</button>
+      <div id="account-requests-table" class="table"></div>
+    </div>
+  </div>
+{% endblock %}
+{% block scripts %}
+  <script>
+    AgencyUI.bindAccountOpeningForm();
+    AgencyUI.bindSignaturePad();
+  </script>
+{% endblock %}

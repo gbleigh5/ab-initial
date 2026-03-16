@@ -1,0 +1,19 @@
+{% extends "ui/base.html" %}
+{% block title %}Fees | Agency Banking{% endblock %}
+{% block header %}Fees & Commissions{% endblock %}
+{% block content %}
+  <div class="card">
+    <div class="card-title">Fee Configurations</div>
+    <div class="card-body">
+      <button class="button" onclick="AgencyUI.loadFeeConfigs()">Load Configs</button>
+      <div id="fee-configs-table" class="table"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Fee Transactions</div>
+    <div class="card-body">
+      <button class="button" onclick="AgencyUI.loadFeeTransactions()">Load Fee Transactions</button>
+      <div id="fee-transactions-table" class="table"></div>
+    </div>
+  </div>
+{% endblock %}

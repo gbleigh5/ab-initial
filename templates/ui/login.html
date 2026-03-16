@@ -1,0 +1,41 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sign In | Agency Banking</title>
+    <link rel="icon" href="{% static 'branding/DMDI-Green-Logo.png' %}" />
+    <link rel="stylesheet" href="{% static 'ui.css' %}" />
+  </head>
+  <body class="auth-body">
+    <div class="auth-shell">
+      <div class="auth-card">
+        <div class="auth-logo">
+          <img src="{% static 'branding/DMDI-Green-Logo.png' %}" alt="DMDI Logo" />
+        </div>
+        <h1>Agency Banking</h1>
+        <p class="auth-subtitle">Secure access for Diaconia MDI field operations.</p>
+        <form id="login-form">
+          <label>
+            Username
+            <input type="text" name="username" autocomplete="username" required />
+          </label>
+          <label>
+            Password
+            <input type="password" name="password" autocomplete="current-password" required />
+          </label>
+          <button type="submit" class="button primary">Sign In</button>
+          <div id="login-error" class="error"></div>
+        </form>
+        <div class="auth-footer">
+          <span>Need access? Contact Admin.</span>
+        </div>
+      </div>
+    </div>
+    <script src="{% static 'ui.js' %}"></script>
+    <script>
+      window.AgencyUI.initLogin();
+    </script>
+  </body>
+</html>

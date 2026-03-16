@@ -1,0 +1,54 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{% block title %}Agency Banking{% endblock %}</title>
+    <link rel="manifest" href="{% static 'manifest.json' %}" />
+    <link rel="icon" href="{% static 'branding/DMDI-Green-Logo.png' %}" />
+    <link rel="stylesheet" href="{% static 'ui.css' %}" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="brand">
+          <img src="{% static 'branding/DMDI-Green-Logo.png' %}" alt="DMDI Logo" />
+          <div>
+            <div class="brand-title">Agency Banking</div>
+            <div class="brand-subtitle">Diaconia MDI</div>
+          </div>
+        </div>
+        <nav class="nav" data-role-nav>
+          <a href="/ui/">Dashboard</a>
+          <a href="/ui/agents/" data-roles="SUPER_ADMIN,BANK_ADMIN">Agents</a>
+          <a href="/ui/customers/" data-roles="SUPER_ADMIN,BANK_ADMIN,AUDITOR">Customers</a>
+          <a href="/ui/account-opening/" data-roles="AGENT,BANK_ADMIN,SUPER_ADMIN">Account Opening</a>
+          <a href="/ui/transactions/" data-roles="AGENT,BANK_ADMIN,SUPER_ADMIN">Transactions</a>
+          <a href="/ui/offline/" data-roles="AGENT,BANK_ADMIN,SUPER_ADMIN">Offline Sync</a>
+          <a href="/ui/audit/" data-roles="SUPER_ADMIN,BANK_ADMIN,AUDITOR">Audit Logs</a>
+          <a href="/ui/otp/" data-roles="AGENT,BANK_ADMIN,SUPER_ADMIN">OTP</a>
+          <a href="/ui/settings/" data-roles="SUPER_ADMIN,BANK_ADMIN,AUDITOR">Settings</a>
+          <a href="/ui/login/" class="logout-link">Sign Out</a>
+        </nav>
+      </aside>
+      <main class="content">
+        <header class="topbar">
+          <div class="topbar-title">{% block header %}Dashboard{% endblock %}</div>
+          <div class="status">
+            <span id="network-status" class="badge">Checking network...</span>
+            <span id="sync-status" class="badge muted">Sync idle</span>
+          </div>
+        </header>
+        <section class="page">{% block content %}{% endblock %}</section>
+      </main>
+    </div>
+    <script src="{% static 'ui.js' %}"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("{% static 'service-worker.js' %}");
+      }
+    </script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

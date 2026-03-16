@@ -1,0 +1,74 @@
+{% extends "ui/base.html" %}
+{% block title %}Instafin | Agency Banking{% endblock %}
+{% block header %}Instafin Integration{% endblock %}
+{% block content %}
+  <div class="card">
+    <div class="card-title">Account Validation</div>
+    <div class="card-body">
+      <form id="account-validate-form" class="form-grid">
+        <label>
+          Account Number
+          <input type="text" name="account_number" required />
+        </label>
+        <div class="full actions">
+          <button type="submit" class="button">Validate</button>
+        </div>
+        <div id="account-validate-result" class="form-result full"></div>
+      </form>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Balance Inquiry</div>
+    <div class="card-body">
+      <form id="balance-inquiry-form" class="form-grid">
+        <label>
+          Account Number
+          <input type="text" name="account_number" required />
+        </label>
+        <div class="full actions">
+          <button type="submit" class="button">Check Balance</button>
+        </div>
+        <div id="balance-inquiry-result" class="form-result full"></div>
+      </form>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Customer Search</div>
+    <div class="card-body">
+      <form id="customer-search-form" class="form-grid">
+        <label>
+          Phone Number
+          <input type="text" name="phone_number" required />
+        </label>
+        <label>
+          ID Number
+          <input type="text" name="id_number" required />
+        </label>
+        <div class="full actions">
+          <button type="submit" class="button">Search</button>
+        </div>
+        <div id="customer-search-result" class="form-result full"></div>
+      </form>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Customer Profile</div>
+    <div class="card-body">
+      <form id="customer-profile-form" class="form-grid">
+        <label>
+          Customer ID
+          <input type="text" name="customer_id" required />
+        </label>
+        <div class="full actions">
+          <button type="submit" class="button">Fetch Profile</button>
+        </div>
+        <div id="customer-profile-result" class="form-result full"></div>
+      </form>
+    </div>
+  </div>
+{% endblock %}
+{% block scripts %}
+  <script>
+    AgencyUI.bindIntegrationForms();
+  </script>
+{% endblock %}

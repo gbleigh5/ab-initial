@@ -1,0 +1,65 @@
+{% extends "ui/base.html" %}
+{% block title %}Transactions | Agency Banking{% endblock %}
+{% block header %}Transactions{% endblock %}
+{% block content %}
+  <div class="card">
+    <div class="card-title">New Transaction</div>
+    <div class="card-body">
+      <form id="transaction-form" class="form-grid">
+        <label>
+          Type
+          <select name="transaction_type" required>
+            <option value="DEPOSIT">Deposit</option>
+            <option value="WITHDRAWAL">Withdrawal</option>
+            <option value="TRANSFER">Transfer</option>
+          </select>
+        </label>
+        <label>
+          Amount
+          <input type="number" name="amount" step="0.01" required />
+        </label>
+        <label>
+          Currency
+          <input type="text" name="currency" value="KES" />
+        </label>
+        <label>
+          Source Account
+          <input type="text" name="source_account" required />
+        </label>
+        <label>
+          Destination Account
+          <input type="text" name="destination_account" />
+        </label>
+        <label>
+          Customer ID (optional)
+          <input type="text" name="customer" />
+        </label>
+        <label>
+          OTP Reference
+          <input type="text" name="otp_reference" required />
+        </label>
+        <label>
+          OTP Code
+          <input type="text" name="otp_code" required />
+        </label>
+        <div class="full actions">
+          <button type="submit" class="button">Submit</button>
+          <button type="button" class="button secondary" onclick="AgencyUI.queueTransaction()">Queue Offline</button>
+        </div>
+        <div id="transaction-result" class="form-result full"></div>
+      </form>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Transactions</div>
+    <div class="card-body">
+      <button class="button" onclick="AgencyUI.loadTransactions()">Load Transactions</button>
+      <div id="transactions-table" class="table"></div>
+    </div>
+  </div>
+{% endblock %}
+{% block scripts %}
+  <script>
+    AgencyUI.bindTransactionForm();
+  </script>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "ui/base.html" %}
+{% block title %}Customers | Agency Banking{% endblock %}
+{% block header %}Customers{% endblock %}
+{% block content %}
+  <div class="card">
+    <div class="card-title">Customer List</div>
+    <div class="card-body">
+      <button class="button" onclick="AgencyUI.loadCustomers()">Load Customers</button>
+      <div id="customers-table" class="table"></div>
+    </div>
+  </div>
+{% endblock %}

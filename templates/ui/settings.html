@@ -1,0 +1,36 @@
+{% extends "ui/base.html" %}
+{% block title %}Settings | Agency Banking{% endblock %}
+{% block header %}Settings{% endblock %}
+{% block content %}
+  <div class="cards">
+    <div class="card">
+      <div class="card-title">Integrations</div>
+      <div class="card-body">
+        <p>Manage core banking and messaging integrations.</p>
+        <a class="button" href="/ui/integrations/">Instafin Integration</a>
+        <a class="button secondary" href="/ui/settings/sms/">SMS Gateway</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Fees & Commissions</div>
+      <div class="card-body">
+        <p>Configure fee rules and sharing ratios.</p>
+        <a class="button" href="/ui/fees/">Fee Configuration</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Security & Access</div>
+      <div class="card-body">
+        <p>Configure roles, limits, and access controls.</p>
+        <a class="button" href="/ui/settings/security/">Security & Access</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">System Settings</div>
+      <div class="card-body">
+        <p>Timezone, branding, and operational settings.</p>
+        <a class="button" href="/ui/settings/system/">System Settings</a>
+      </div>
+    </div>
+  </div>
+{% endblock %}

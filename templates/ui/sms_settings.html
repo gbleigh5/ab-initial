@@ -1,0 +1,35 @@
+{% extends "ui/base.html" %}
+{% block title %}SMS Settings | Agency Banking{% endblock %}
+{% block header %}SMS Gateway Settings{% endblock %}
+{% block content %}
+  <div class="card">
+    <div class="card-title">SMS Provider</div>
+    <div class="card-body">
+      <p>Configure SMS provider credentials and routing.</p>
+      <form id="sms-settings-form" class="form-grid">
+        <label>
+          Provider Name
+          <input type="text" name="provider_name" placeholder="e.g., Africa's Talking" />
+        </label>
+        <label>
+          Sender ID
+          <input type="text" name="sender_id" placeholder="DMDI" />
+        </label>
+        <label>
+          API Key
+          <input type="password" name="api_key" placeholder="******" />
+        </label>
+        <label>
+          API Base URL
+          <input type="text" name="api_base_url" placeholder="https://sms.provider.com" />
+        </label>
+        <div class="full actions">
+          <button type="button" class="button secondary" onclick="AgencyUI.showComingSoon('sms-settings-result')">
+            Save Settings
+          </button>
+        </div>
+        <div id="sms-settings-result" class="form-result full"></div>
+      </form>
+    </div>
+  </div>
+{% endblock %}
